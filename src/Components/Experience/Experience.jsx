@@ -60,7 +60,7 @@ const experienceData = [
         tab: 'MetalMaker 3D',
         company: 'MetalMaker 3D',
         role: 'Software Engineer | Project Manager (Erasmus Intern)',
-        dates: 'Jul 2023 ‑ Nov 2023',
+        dates: 'Jun 2023 ‑ Nov 2023',
         location: 'Krakow, Poland',
         links: [{ label: 'MetalMaker 3D website', href: 'https://metalmaker3d.com/' }],
         bullets: [
