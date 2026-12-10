@@ -12,21 +12,21 @@ export default function TextShpere() {
         function createSphere() {
             const container = ".tagcloudContainer";
             const texts = [
-                "HTML",
-                "CSS",
-                "JavaScript",
-                "SQL",
-                "MongoDB",
+                "Angular",
+                "TypeScript",
+                "C#",
+                ".NET",
+                "SQL Server",
+                "PostgreSQL",
+                "NestJS",
                 "React",
-                "NextJS",
-                "Express",
-                "NodeJS",
-                "Prisma",
-                "Flask",
+                "Next.js",
+                "Node.js",
+                "Docker",
+                "CI/CD",
                 "Python",
-                "Linux",
-                "GIT",
-                "Agile",
+                "Git",
+                "Scrum",
             ];
 
             const options = {

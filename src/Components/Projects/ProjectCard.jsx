@@ -40,19 +40,21 @@ export default function ProjectCard(props) {
             }}>
                 {/* On small screen show transparent Image background */}
                 {smallScreen ?
-                    <a href={props.data.preview}>
-                        <img src={props.data.image} alt="projectImage" className='projectImage' />
+                    <a href={props.data.preview} target="_blank" rel="noopener noreferrer" aria-label={`Open ${props.data.title}`}>
+                        <img src={props.data.image} alt={props.data.title} className='projectImage' />
                     </a>
                     : null}
 
                 <Typography variant="h7" color="var(--white2)">{props.data.projectType}</Typography>
                 <Typography sx={{ fontSize: { xs: "19px", lg: '21px' } }} variant="h5" color="var(--white1)">{props.data.title}</Typography>
-                <a href={props.data.preview}>
+                <a href={props.data.preview} target="_blank" rel="noopener noreferrer" aria-label={`Open ${props.data.title}`}>
                     <FaRegShareSquare className='icon' color='white' style={{ fontSize: '20px', position: 'absolute', right: 40, top: 32 }} />
                 </a>
-                <a href={props.data.github}>
-                    <AiFillGithub className='icon' color='white' style={{ fontSize: '20px', position: 'absolute', right: 80, top: 32 }} />
-                </a>
+                {props.data.github ?
+                    <a href={props.data.github} target="_blank" rel="noopener noreferrer" aria-label={`${props.data.title} source code on GitHub`}>
+                        <AiFillGithub className='icon' color='white' style={{ fontSize: '20px', position: 'absolute', right: 80, top: 32 }} />
+                    </a>
+                    : null}
                 <Box sx={{ my: 5 }}>
                     <ul style={{ color: "var(--white3)", listStyleType: 'square' }}>
                         {props.data.description.map((item, index) =>
@@ -64,8 +66,8 @@ export default function ProjectCard(props) {
                 <Tabs
                     variant="scrollable"
                     scrollButtons="auto"
-                    aria-label="scrollable auto tabs example"
-                    value='1'
+                    aria-label={`${props.data.title} technologies`}
+                    value={false}
                     sx={{
                         [`& .${tabsClasses.scrollButtons}`]: {
                             '&.Mui-disabled': { opacity: 0.3 },
@@ -103,8 +105,8 @@ export default function ProjectCard(props) {
                             damping: 20
                         }}
                     >
-                        <a href={props.data.preview}>
-                            <img src={props.data.image} alt="projectImage2" style={{ maxWidth: "100%", maxHeight: 'auto', borderRadius: '10px' }} />
+                        <a href={props.data.preview} target="_blank" rel="noopener noreferrer" aria-label={`Open ${props.data.title}`}>
+                            <img src={props.data.image} alt={`${props.data.title} screenshot`} style={{ maxWidth: "100%", maxHeight: 'auto', borderRadius: '10px' }} />
                         </a>
                     </motion.div>
                 </Box>

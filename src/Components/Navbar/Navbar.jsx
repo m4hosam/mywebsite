@@ -65,7 +65,7 @@ function DrawerAppBar(props) {
             </List>
 
 
-            <Button href={resume} variant="contained" sx={{
+            <Button href={resume} target="_blank" rel="noopener noreferrer" variant="contained" sx={{
                 px: 10,
                 mt: 10,
                 textTransform: 'none',
@@ -86,7 +86,7 @@ function DrawerAppBar(props) {
             <AppBar component="nav" sx={{ backgroundColor: "var(--black1)" }}>
                 <Toolbar sx={{ justifyContent: 'space-between', mx: { xs: 0, sm: 3 } }}>
                     <a href='/'>
-                        <img style={{ width: 70 }} src={logo} alt="logo" />
+                        <img style={{ width: 70 }} src={logo} alt="Mohamed Hosam" />
                     </a>
 
                     <Box sx={{ display: { xs: 'none', md: 'block' }, mr: 5 }}>
@@ -107,7 +107,7 @@ function DrawerAppBar(props) {
                             </Button>
                         ))}
                     </Box>
-                    <Button href={resume} variant="contained" sx={{
+                    <Button href={resume} target="_blank" rel="noopener noreferrer" variant="contained" sx={{
                         px: 2,
                         fontFamily: 'inherit',
                         display: { xs: 'none', sm: 'block' },

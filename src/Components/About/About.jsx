@@ -28,24 +28,25 @@ export default function About() {
 
             <Box sx={{ width: { xs: '90%', md: '40%' } }}>
                 <Typography sx={{ fontFamily: 'inherit', fontSize: '17px', mb: 1 }} color="var(--white3)">
-                    Hi, I'm Mohamed Hosam, a passionate Software Engineer with a
-                    focus on Python and Javascript development. Currently,
-                    I am leveraging the power of AI with tools like ChatGPT
-                    and Github Copilot to code at lightning speed.
+                    I'm Mohamed Hosam, a Full Stack Software Engineer and Computer Engineering
+                    graduate of Kocaeli University. At 3Pillars Digitalization Company, I build
+                    and maintain web applications for Saudi government-sector projects, from REST
+                    APIs and database work to feature-based frontends.
                 </Typography>
                 <Typography sx={{ fontFamily: 'inherit', fontSize: '17px', mb: 1 }} color="var(--white3)">
-                    My diverse experience has exposed me to a wide array of technologies,
-                    ranging from <Span text="NextJS" /> , <Span text="TypeScript" />,
-                    <Span text="React" />, <Span text="Node.js" /> ,<Span text="SQL" /> ,<Span text="MongoDB" /> ,
-                    <Span text="TailwindCSS" />, to <Span text="Machine Learning" />. Through my personal projects,
-                    I have gained my expertise in problem-solving and algorithmic thinking.
+                    I work across the stack with <Span text="Angular" />, <Span text="TypeScript" />,{' '}
+                    <Span text="C# / .NET" />, <Span text="SQL Server" />, <Span text="React" />,{' '}
+                    <Span text="NestJS" />, <Span text="PostgreSQL" /> and <Span text="Docker" />.
+                    As the founder of Asnafak, I also own a multi-tenant SaaS product end to end:
+                    tenant isolation with row-level security, safe inventory and checkout flows,
+                    cloud deployment, and automated backups.
                 </Typography>
 
                 <Typography sx={{ fontFamily: 'inherit', fontSize: '17px', mb: 1 }} color="var(--white3)">
-                    My graduation project involved developing an AI‑driven question answering system with pre‑trained machine
-                    learning models. I’ve developed high‑performance applications, led projects, and collaborated directly with clients. I am currently focused on
-                    expanding my knowledge of backend technologies, including Kafka brokers for distributed streaming, Redis for caching and Kubernetes for con‑
-                    tainer orchestration. I am eager to bring my expertise to new challenges.
+                    Earlier, I led a team of interns on an Erasmus+ internship in Poland and built a
+                    TÜBİTAK-supported AI question answering system for my graduation project. I speak
+                    Arabic, English, and Turkish, and I enjoy turning business requirements into
+                    clean, dependable software.
                 </Typography>
 
             </Box>
@@ -70,7 +71,7 @@ export default function About() {
                 }}
             >
 
-                <img src={personalImg} alt='personalImg' style={{ width: '20rem', borderRadius: '7px' }} />
+                <img src={personalImg} alt='Mohamed Hosam' style={{ width: '20rem', borderRadius: '7px' }} />
             </motion.div>
 
         </Box>

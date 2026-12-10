@@ -1,13 +1,15 @@
 import React from 'react'
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import Stack from '@mui/material/Stack';
 import TagSphere from "./TagSphere"
 import { motion } from "framer-motion"
 import Typewriter from 'typewriter-effect';
 
 function Header(props) {
     return (
-        <Typography sx={{
+        <Typography component="div" sx={{
             fontSize: { xs: '35px', sm: '40px', md: '40px', lg: '40px' },
             background: "-webkit-linear-gradient(45deg, #11999e 30%, #cbf3f0 90%)",
             WebkitBackgroundClip: "text",
@@ -32,9 +34,16 @@ function Header(props) {
 
 
 export default function Bio() {
-    const bio = `Experienced Full-Stack Developer with over 2 years
-                of hands-on project experience in developing Desktop, Android and Web apps.
-                Passionate about problem-solving and algorithmic challenges.`
+    const bio = `I build government-sector web platforms with Angular and .NET at 3Pillars,
+                and I'm the founder of Asnafak, a multi-tenant SaaS for small businesses.
+                I deliver secure, reliable systems end to end, from database design to cloud deployment.`
+
+    const ctaStyle = {
+        px: 3,
+        textTransform: 'none',
+        fontFamily: 'inherit',
+        fontSize: '15px',
+    }
 
 
     return (
@@ -63,8 +72,24 @@ export default function Bio() {
             <Box sx={{ width: { xs: '90%', md: '40%' }, mt: { xs: 7, md: 0 } }} >
                 <Typography variant="h5" color="var(--green3)">Hi, I'm</Typography>
                 <Header text="Mohamed Hosam" />
-                <Typography sx={{ marginBottom: '1rem', fontSize: { xs: "18px", lg: '21px' } }} variant="h5" color="var(--green1)">Full Stack | Software Engineer</Typography>
+                <Typography sx={{ marginBottom: '1rem', fontSize: { xs: "18px", lg: '21px' } }} variant="h5" color="var(--green1)">Full Stack Software Engineer</Typography>
                 <Typography variant="h8" color="var(--white3)">{bio}</Typography>
+                <Stack direction="row" spacing={2} sx={{ mt: 3 }}>
+                    <Button href="#experience" variant="contained" sx={{
+                        ...ctaStyle,
+                        color: "white", backgroundColor: "var(--green3)",
+                        ':hover': { bgcolor: "var(--green2)", color: "var(--black3)" }
+                    }}>
+                        View Experience
+                    </Button>
+                    <Button href="mailto:mohamedhosaam154@gmail.com" variant="outlined" sx={{
+                        ...ctaStyle,
+                        color: "var(--white1)", borderColor: "var(--green3)",
+                        ':hover': { borderColor: "var(--green2)", bgcolor: "var(--black4)" }
+                    }}>
+                        Contact Me
+                    </Button>
+                </Stack>
             </Box>
 
         </Box >

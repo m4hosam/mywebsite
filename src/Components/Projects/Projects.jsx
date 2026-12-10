@@ -3,22 +3,30 @@ import Box from '@mui/material/Box';
 import Header from "../Header";
 import ProjectCard from "./ProjectCard.jsx";
 
-// import nextEcommerce from '../assets/nextjs-ecommerce.png';
+import asnafak from '../assets/asnafak.png';
 import ecommerce from '../assets/ecommerce.jpg';
 import lightingPlanner from '../assets/nextjs-lighting2.png';
 import webScrap from '../assets/webScrap.png';
 import interactiveCommentSection from '../assets/interactiveCommentSection.png';
 import bankMangementSystem from '../assets/bankMangementSystem.png';
-import HarryPotter from '../assets/HarryPotter.png';
 
 const projectsData = [
     {
-        id: 1,
-        title: 'E-Commerce Store Wordpress',
+        title: 'Asnafak',
+        projectType: 'SaaS · Full Stack',
+        preview: 'https://asnafak.com',
+        skills: ['React', 'TypeScript', 'NestJS', 'PostgreSQL', 'TypeORM', 'Cloudflare Workers', 'GitHub Actions', 'Sentry'],
+        image: asnafak,
+        description: ['Multi‑tenant SaaS that helps small businesses manage inventory, orders, and online sales, with an ERP dashboard and a customer storefront built on one shared NestJS REST API.',
+            'Tenant isolation with PostgreSQL row‑level security and role‑based access control.',
+            'Transaction‑safe inventory updates with row locks, idempotent checkout retries, and scheduled encrypted backups with automated restore checks.',
+        ]
+    },
+    {
+        title: 'E-Commerce Store (WordPress)',
         projectType: 'Full Stack',
         preview: 'https://helwachicken.com/',
-        github: 'https://github.com/m4hosam/',
-        skills: ['Wordpress', 'Woo-commerce', 'Caching', 'CSS', 'Google Cloud Platform'],
+        skills: ['WordPress', 'WooCommerce', 'Caching', 'CSS', 'Google Cloud Platform'],
         image: ecommerce,
         description: ['Developed and launched a bilingual WooCommerce store with optimized UI/UX, implementing custom payment gateways and automated order processing systems',
             'Cut setup costs by 90% through strategic resource management and Google Cloud deployment, while maintaining enterprise‑level security standards and backup systems',
@@ -26,68 +34,50 @@ const projectsData = [
         ]
     },
     {
-        id: 2,
         title: 'Intelligent Lighting Distribution Planner',
-        projectType: 'NextJS Full Stack',
+        projectType: 'Next.js Full Stack',
         preview: 'https://lighting-planner.vercel.app/',
-        github: 'https://github.com/m4hosam/',
-        skills: ['NextJS', 'TypeScript', 'MYSQL', 'TailwindCSS', 'Prisma'],
+        skills: ['Next.js', 'TypeScript', 'MySQL', 'Tailwind CSS', 'Prisma'],
         image: lightingPlanner,
-        description: ['Developed an interactive lighting planner software that enables room‑specific bulb distribution visualization based on user‑provided dimensions and room type selection',
-            'Implemented a dynamic algorithm (Using React States) to instantly adjust bulb placement in the visual chart upon any change in room size, enhancing user experience through immediate feedback.',
-            'Customized lighting solutions for various room types, including a specialized ring distribution for living rooms to accommodate central chandeliers, complete with luminary specifications such as bulb count and lumen requirements',
-            'Integrated a feature for users to print the optimized lighting chart along with a detailed specifications table, demonstrating attention to user needs and practical functionality.'
+        description: ['Interactive lighting planner that visualizes room‑specific bulb distribution from user‑provided dimensions and room type.',
+            'Dynamic placement algorithm that instantly recalculates the bulb layout whenever the room size changes.',
+            'Room‑specific layouts, including a ring distribution for living rooms with central chandeliers, with bulb count and lumen requirements.',
+            'Printable lighting chart with a detailed specifications table.'
         ]
     },
     {
-        id: 3,
-        title: 'E-Commerce Website',
+        title: 'Price Comparison E-Commerce Website',
         projectType: 'MERN Full Stack',
         preview: 'https://webscrapingcimri.netlify.app/',
         github: 'https://github.com/m4hosam/Web-Scraping-E-Commerce',
-        skills: ['React JS', 'Puppeteer', 'MongoDB', 'Node.js'],
+        skills: ['React', 'Puppeteer', 'MongoDB', 'Node.js'],
         image: webScrap,
-        description: ['Web scrape 4 different websites and compare the results together to get the a unique laptop with different sellers.',
-            'Web scrape 4 different websites and compare the results together to get the a unique laptop with different sellers.',
-            'Implemented an E‑Commerce website with admin section to add oand delete any product.'
+        description: ['Scraped 4 e‑commerce websites and matched listings to show the same laptop across different sellers.',
+            'Built a dynamic search for laptops or specific sellers.',
+            'Implemented an admin section to add and remove products.'
         ]
     },
     {
-        id: 4,
         title: 'Interactive Comment Section',
-        projectType: 'Full Stack Node.JS',
+        projectType: 'Node.js Full Stack',
         preview: 'https://interactivecomment.onrender.com/',
         github: 'https://github.com/m4hosam/interactive-comment-section',
         skills: ['EJS', 'Express', 'Mongoose', 'MongoDB', 'Node.js'],
         image: interactiveCommentSection,
-        description: ['Created a fully functional interactive comment section for user to add, reply, like or delete a comment',
-            'Implemented a responsive design for Desktop or mobile use (User Friendly)'
+        description: ['Fully functional comment section where users can add, reply to, like, and delete comments.',
+            'Responsive design for desktop and mobile.'
         ]
     },
     {
-        id: 5,
-        title: 'Bank Management System ',
+        title: 'Bank Management System',
         projectType: 'Desktop Application',
         preview: 'https://github.com/m4hosam/bank-managment-system',
         github: 'https://github.com/m4hosam/bank-managment-system',
-        skills: ['Python', 'PYQT', 'SQL'],
+        skills: ['Python', 'PyQt', 'SQL'],
         image: bankMangementSystem,
-        description: ['Created a fully functional bank management system consisting of Client, Clerk and Manager Interfaces with their related normalized database.',
-            'Established a connection between client and clerks so the client can request opening account or deleting account. Manger can assign clients to certain clerks and manage the currency values.',
-            'Implemented loan management system with interest calculator over the requested time of the loan (credit).'
-        ]
-    },
-    {
-        id: 6,
-        title: 'Harry Potter Android Game',
-        projectType: 'Android Application',
-        preview: 'https://github.com/m4hosam/Harry-Potter-Android-Game',
-        github: 'https://github.com/m4hosam/Harry-Potter-Android-Game',
-        skills: ['Kotlin', 'Android Studio', 'FireBase'],
-        image: HarryPotter,
-        description: ['The Harry Potter themed card game allows players to test their memory skills by matching pairs of upside-down cards to earn points.',
-            'With three different levels of difficulty, the game provides a range of challenges suitable for players of all skill levels.',
-            'Featuring iconic characters from the Harry Potter universe, the game offers a fun and engaging way to interact with the magical world of Hogwarts.'
+        description: ['Bank management system with client, clerk, and manager interfaces backed by a normalized database.',
+            'Clients request account opening or closure through clerks; managers assign clients to clerks and manage currency rates.',
+            'Loan management with an interest calculator over the requested loan term.'
         ]
     }
 ];
@@ -96,8 +86,8 @@ export default function Projects(props) {
     return (
         <Box id="projects" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
             <Header label="Projects" />
-            {projectsData.map(project => (
-                <ProjectCard key={project.id} flexDirection={project.id % 2 === 0 ? 'row-reverse' : 'row'} right={project.id % 2 === 0 ? false : true} data={project} />
+            {projectsData.map((project, index) => (
+                <ProjectCard key={project.title} flexDirection={index % 2 === 1 ? 'row-reverse' : 'row'} right={index % 2 === 0} data={project} />
             ))}
         </Box>
     );

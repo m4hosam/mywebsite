@@ -10,6 +10,81 @@ import { motion } from "framer-motion"
 import { FaRegShareSquare } from "react-icons/fa";
 
 
+const experienceData = [
+    {
+        tab: 'Asnafak',
+        company: 'Asnafak',
+        role: 'Founder, Product & Engineering',
+        dates: 'Jan 2026 ‑ Present',
+        links: [{ label: 'Asnafak website', href: 'https://asnafak.com' }],
+        bullets: [
+            'Lead product strategy and development for a multi‑tenant SaaS platform that helps small businesses manage inventory, orders, and online sales, defining feature priorities around stock tracking, order fulfillment, and storefront management.',
+            'Built a React and TypeScript ERP dashboard and customer storefront on a shared NestJS REST API with TypeORM and PostgreSQL, centralizing product, inventory, and order logic so both apps follow the same business rules.',
+            'Implemented tenant isolation with PostgreSQL row‑level security and role‑based access control; protected inventory updates with transactions and row locks, and made checkout retries safe with idempotency keys.',
+            'Designed the cloud setup: Render for the API, Neon for managed PostgreSQL, and Cloudflare Workers and R2 for web hosting, storefront routing, scheduled jobs, and file storage.',
+            'Configured GitHub Actions for pull‑request checks and scheduled, encrypted PostgreSQL backups with automated restore verification, and integrated Sentry for error reporting.',
+        ],
+    },
+    {
+        tab: '3Pillars',
+        company: '3Pillars Digitalization Company',
+        role: 'Full Stack Software Engineer',
+        dates: 'Feb 2025 ‑ Present',
+        location: 'Cairo, Egypt',
+        links: [],
+        bullets: [
+            'Develop and maintain web applications across multiple Saudi government‑sector projects using Angular, TypeScript, C#, ASP.NET Core (.NET 8), Entity Framework Core, and SQL Server.',
+            'Build REST APIs with a layered backend architecture and feature‑based Angular frontends.',
+            'Write optimized SQL queries, stored procedures, and triggers to improve read performance and overall database efficiency.',
+            'Use AI coding agents to deliver two additional projects and shorten delivery time.',
+            'Work with designers, QA, and DevOps in Scrum sprints to build, test, and deploy features through CI/CD pipelines.',
+        ],
+    },
+    {
+        tab: 'Freelance',
+        company: 'Freelance',
+        role: 'Full Stack Developer',
+        dates: 'Nov 2023 ‑ Jan 2025',
+        location: 'Remote',
+        links: [
+            { label: 'E-commerce store', href: 'https://helwachicken.com/' },
+            { label: 'Lighting planner', href: 'https://lighting-planner.vercel.app/' },
+        ],
+        bullets: [
+            'Worked directly with clients to gather requirements and turn them into system specifications aligned with their business goals.',
+            'Developed a multi‑language, high‑performance e‑commerce store with WooCommerce, reducing setup costs by 90%, improving performance by 70% through caching, CDN, and image optimization, and deploying it on a Google Cloud VM with full DNS and SSL management.',
+            'Created an Intelligent Lighting Distribution Planner that automates lighting layouts based on room dimensions, giving users instant visual feedback.',
+        ],
+    },
+    {
+        tab: 'MetalMaker 3D',
+        company: 'MetalMaker 3D',
+        role: 'Software Engineer | Project Manager (Erasmus Intern)',
+        dates: 'Jul 2023 ‑ Nov 2023',
+        location: 'Krakow, Poland',
+        links: [{ label: 'MetalMaker 3D website', href: 'https://metalmaker3d.com/' }],
+        bullets: [
+            'Led a team of interns developing a plugin for UltiMaker Cura 3D printing software that automates sprue generation for metal parts, cutting design time from 3‑5 hours to under 5 minutes.',
+            'Broke the project into well‑defined tasks with clear ownership for each team member, using Agile practices and GitHub for task management and transparency.',
+            "Delivered a tool that advanced the company's 3D printing capabilities and improved efficiency in part production.",
+        ],
+    },
+    {
+        tab: 'Kocaeli University',
+        company: 'Kocaeli University Labs',
+        role: 'Full Stack Developer',
+        dates: 'Jun 2022 ‑ Nov 2022',
+        location: 'Kocaeli, Turkey',
+        links: [{ label: 'Food Scholarship website', href: 'https://yemekbursubasvuru.kocaeli.edu.tr/' }],
+        bullets: [
+            "Developed the university's Food Scholarship application website using ASP.NET MVC.",
+            'Built the student application form with input validation and secured it behind student authentication.',
+            'Implemented an application page where students can review, update, or withdraw their submissions.',
+            'Resolved post‑deployment bugs and student issues after launch.',
+        ],
+    },
+];
+
 
 const StyledTab = styled((props) => <Tab disableRipple {...props} />)(
     ({ theme }) => ({
@@ -56,9 +131,8 @@ function TabPanel(props) {
                         {children}
                     </motion.div>
                 </Box>
-            )
-            }
-        </Box >
+            )}
+        </Box>
     );
 }
 
@@ -96,11 +170,11 @@ export default function VerticalTabs() {
         >
             <Tabs
                 scrollButtons
-                orientation={smallScreen ? "horizonal" : "vertical"}
+                orientation={smallScreen ? "horizontal" : "vertical"}
                 variant="scrollable"
                 value={value}
                 onChange={handleChange}
-                aria-label="Vertical tabs example"
+                aria-label="Work experience"
                 TabIndicatorProps={{ style: { background: "#fff" } }}
                 sx={{
                     borderRight: 1, borderColor: "var(--black3)", '.MuiTabs-indicator': {
@@ -114,103 +188,37 @@ export default function VerticalTabs() {
                     },
                 }}
             >
-                <StyledTab label="Freelance" {...a11yProps(0)} />
-                <StyledTab label="MetalMaker 3D" {...a11yProps(1)} />
-                <StyledTab label="Kocaeli University" {...a11yProps(2)} />
-                {/* <StyledTab label="Freelance" {...a11yProps(3)} /> */}
+                {experienceData.map((job, index) => (
+                    <StyledTab key={job.tab} label={job.tab} {...a11yProps(index)} />
+                ))}
             </Tabs>
 
-
-            <TabPanel value={value} index={0} sx={{ maxWidth: { xs: '100', md: '80%' } }}>
-                <Box sx={{ display: 'flex', felxDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Typography variant="h8" color="var(--white2)">Nov. 2023 ‑ Present</Typography>
-                    <Box sx={{ display: 'flex', felxDirection: 'row', gap: 2 }}>
-                        <a href='https://helwachicken.com/'>
-                            <FaRegShareSquare className='icon' color='white' style={{ fontSize: '20px', marginLeft: '20%' }} />
-                        </a>
-                        <a href='https://lighting-planner.vercel.app/'>
-                            <FaRegShareSquare className='icon' color='white' style={{ fontSize: '20px', marginLeft: '20%' }} />
-                        </a>
+            {experienceData.map((job, index) => (
+                <TabPanel key={job.tab} value={value} index={index}>
+                    <Box sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
+                        <Typography sx={{ fontFamily: 'inherit' }} variant="h6" color="var(--white1)">
+                            {job.role} <span style={{ color: "var(--green3)" }}>@ {job.company}</span>
+                        </Typography>
+                        <Box sx={{ display: 'flex', flexDirection: 'row', gap: 2, flexShrink: 0 }}>
+                            {job.links.map((link) => (
+                                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label} title={link.label}>
+                                    <FaRegShareSquare className='icon' color='white' style={{ fontSize: '20px' }} />
+                                </a>
+                            ))}
+                        </Box>
                     </Box>
-                </Box>
-                <Typography sx={{ fontFamily: 'inherit' }} variant="h6" color="var(--white1)">Full Stack Developer</Typography>
-                <Box sx={{ my: 3 }}>
-                    <ul style={{ color: "var(--white3)", listStyleType: 'square' }}>
-                        <li>Collaborated directly with clients to gather requirements and translate them
-                            into system specifications, ensuring alignment with project goals and objectives.
-                        </li>
-                        <li>Developed a multi‑language, high‑performance e‑commerce store using WooCommerce, reducing setup costs by 90%
-                            through free resources, optimizing performance by 70% with caching, CDN, and image optimization, and deploying it on
-                            Google Cloud VM with full DNS and SSL management.
-                        </li>
-                        <li>Created an Intelligent Lighting Distribution Planner that automates lighting distribution based on room dimensions, ensur‑
-                            ing rapid response and enhanced user experience</li>
-
-                    </ul>
-                </Box>
-            </TabPanel>
-            <TabPanel value={value} index={1} sx={{ maxWidth: { xs: '100', md: '80%' } }}>
-                <Typography variant="h8" color="var(--white2)">Jul. 2023 ‑ Nov. 2023</Typography>
-                <Box sx={{ display: 'flex', felxDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Typography sx={{ fontFamily: 'inherit' }} variant="h6" color="var(--white1)">Software Engineer | Project Manager (Erasmus Intern)</Typography>
-                    <a href='https://metalmaker3d.com/'>
-                        <FaRegShareSquare className='icon' color='white' style={{ fontSize: '20px', marginLeft: '20%' }} />
-                    </a>
-                </Box>
-                <Box sx={{ my: 3 }}>
-                    <ul style={{ color: "var(--white3)", listStyleType: 'square' }}>
-                        <li>Led a team of interns at in developing a plugin for UltiMaker Cura 3D printing software, automating sprue generation for
-                            metal parts, drastically reducing design time from 3‑5 hours to less than 5 minutes.
-                        </li>
-                        <li>Organized the project by breaking it down into manageable tasks, ensuring each team member had a well‑defined role and
-                            responsibility. Leveraged Agile Methodology and GitHub for task management, fostering collaboration and transparency
-                            among team members.
-                        </li>
-                        <li>Contributed to the company’s goal of enhancing 3D printing capabilities, delivering a valuable tool for UltiMaker Cura 3D
-                            software, significantly improving efficiency and user experience in part production</li>
-
-                    </ul>
-                </Box>
-            </TabPanel>
-
-
-            <TabPanel value={value} index={2} sx={{ maxWidth: { xs: '100', md: '80%' } }}>
-                <Typography variant="h8" color="var(--white2)">Jun. 2022 ‑ Nov. 2022</Typography>
-                <Box sx={{ display: 'flex', felxDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Typography variant="h6" color="var(--white1)">FULL STACK DEVELOPER</Typography>
-                    <a href='https://yemekbursubasvuru.kocaeli.edu.tr/'>
-                        <FaRegShareSquare className='icon' color='white' style={{ fontSize: '20px', marginLeft: '20%' }} />
-                    </a>
-                </Box>
-                <Box sx={{ my: 3 }}>
-                    <ul style={{ color: "var(--white3)", listStyleType: 'square' }}>
-                        <li> Worked on 'Yemek Bursu Website' and was responsible of student application form and its security. We used ASP.Net
-                            MVC framework to develop the whole website.</li>
-                        <li>Implemented a dynamic search engine to search on any laptop or specific seller.</li>
-                        <li>Made sure the student is authenticated and securely logged in to apply to the scholarship.</li>
-                        <li>Implemented an application view page for students to update or delete their application.</li>
-                        <li>Implemented input validation control to make sure student fill all fields in the page.</li>
-                        <li>Was responsible to solve any bugs or issues that any student might have after deploying the website.</li>
-
-                    </ul>
-                </Box>
-            </TabPanel>
-            {/* <TabPanel value={value} index={3} sx={{ position: 'relative', maxWidth: { xs: '100', md: '80%' } }}>
-                <Typography variant="h8" color="var(--white2)">Jun. 2020 ‑ Oct. 2020</Typography>
-                <Box sx={{ display: 'flex', felxDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Typography sx={{ fontFamily: 'inherit' }} variant="h6" color="var(--white1)">Motion Graphic Designer</Typography>
-                    <a href='https://vimeo.com/mhosam'>
-                        <FaRegShareSquare className='icon' color='white' style={{ fontSize: '20px', marginLeft: '20%' }} />
-                    </a>
-                </Box>
-                <Box sx={{ my: 3 }}>
-                    <ul style={{ color: "var(--white3)", listStyleType: 'square' }}>
-                        <li>Worked on some logo animation videos with Adobe After Effects Tool for some freelance jobs.</li>
-                        <li>Worked on some video Editing and motion graphics projects that are listed in my vimeo page.</li>
-
-                    </ul>
-                </Box>
-            </TabPanel> */}
-        </Box >
+                    <Typography sx={{ fontFamily: 'inherit', mt: 0.5 }} color="var(--white2)">
+                        {job.dates}{job.location ? ` · ${job.location}` : ''}
+                    </Typography>
+                    <Box sx={{ my: 3 }}>
+                        <ul style={{ color: "var(--white3)", listStyleType: 'square' }}>
+                            {job.bullets.map((bullet, i) => (
+                                <li key={i} style={{ marginBottom: '0.5rem' }}>{bullet}</li>
+                            ))}
+                        </ul>
+                    </Box>
+                </TabPanel>
+            ))}
+        </Box>
     );
 }

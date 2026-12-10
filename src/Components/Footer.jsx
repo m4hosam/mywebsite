@@ -4,7 +4,6 @@ import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import { AiFillGithub } from "react-icons/ai";
 import { FiLinkedin } from "react-icons/fi";
-import { BsInstagram } from "react-icons/bs";
 import { FiMail } from "react-icons/fi";
 import Stack from '@mui/material/Stack';
 
@@ -25,16 +24,13 @@ export default function Header(props) {
                 }}
             />
             <Stack direction="row" spacing={3} sx={{ alignItems: 'center' }}>
-                <a href="https://instagram.com/m4hosam">
-                    <BsInstagram className='icon' color='white' style={{ fontSize: '20px' }} />
-                </a>
-                <a href="https://www.linkedin.com/in/m4hosam/">
+                <a href="https://www.linkedin.com/in/m4hosam/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                     <FiLinkedin className='icon' color='white' style={{ fontSize: '20px' }} />
                 </a>
-                <a href="https://github.com/m4hosam">
+                <a href="https://github.com/m4hosam" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                     <AiFillGithub className='icon' color='white' style={{ fontSize: '20px' }} />
                 </a>
-                <a href="mailto:mohamedhosaam154@gmail.com">
+                <a href="mailto:mohamedhosaam154@gmail.com" aria-label="Email">
                     <FiMail className='icon' color='white' style={{ fontSize: '20px' }} />
                 </a>
             </Stack>
