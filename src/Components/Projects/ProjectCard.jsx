@@ -3,7 +3,7 @@ import Tabs, { tabsClasses } from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { motion } from "framer-motion"
+import Reveal from "../Reveal"
 import Chip from '@mui/material/Chip';
 import { FaRegShareSquare } from "react-icons/fa";
 import { AiFillGithub } from "react-icons/ai";
@@ -23,10 +23,9 @@ function Skill(props) {
 
 export default function ProjectCard(props) {
     const smallScreen = useMediaQuery("(max-width: 900px)");
-    const rightImage = props.right
-    const xDim = !rightImage ? 20 : -20
 
     return (
+        <Reveal style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
         <Box sx={{
             display: 'flex', flexDirection: { xs: 'column', md: props.flexDirection },
             mb: 10, justifyContent: 'center', maxWidth: { xs: '95%', md: '100%' },
@@ -36,7 +35,18 @@ export default function ProjectCard(props) {
             <Box sx={{
                 bgcolor: "var(--black2)", width: { xs: '81%', md: '50%' },
                 mx: { xs: 0, md: 5 }, px: 4, pt: 4, pb: 2, borderRadius: '10px',
-                position: 'relative'
+                position: 'relative',
+                border: '1px solid var(--black3)',
+                transition: 'transform 0.3s ease-out, box-shadow 0.3s ease-out, border-color 0.3s ease-out',
+                '&:hover': {
+                    transform: 'translateY(-4px)',
+                    borderColor: 'var(--black4)',
+                    boxShadow: '0 14px 30px rgba(0, 0, 0, 0.5)',
+                },
+                '@media (prefers-reduced-motion: reduce)': {
+                    transition: 'none',
+                    '&:hover': { transform: 'none' },
+                },
             }}>
                 {/* On small screen show transparent Image background */}
                 {smallScreen ?
@@ -86,34 +96,33 @@ export default function ProjectCard(props) {
             {/* Right or left Part (Image Section) */}
             {!smallScreen ?
                 <Box sx={{ width: '30%', my: 6 }}>
-                    <motion.div
-                        initial={{ x: 0, scale: 0, rotate: 0, opacity: .5 }}
-                        animate={!rightImage ? { x: -40, scale: 1, rotate: -4 } :
-                            { x: 10, scale: 1, rotate: 4 }}
-                        whileHover={{
-                            scale: 1.2,
-                            rotate: 0,
-                            opacity: 1,
-                            transition: { duration: .5 },
-                            x: xDim
-                        }
-                        }
-                        whileTap={{ scale: 1 }}
-                        transition={{
-                            type: "spring",
-                            stiffness: 260,
-                            damping: 20
-                        }}
-                    >
-                        <a href={props.data.preview} target="_blank" rel="noopener noreferrer" aria-label={`Open ${props.data.title}`}>
-                            <img src={props.data.image} alt={`${props.data.title} screenshot`} style={{ maxWidth: "100%", maxHeight: 'auto', borderRadius: '10px' }} />
-                        </a>
-                    </motion.div>
+                    <a href={props.data.preview} target="_blank" rel="noopener noreferrer" aria-label={`Open ${props.data.title}`}>
+                        <Box sx={{
+                            overflow: 'hidden',
+                            borderRadius: '10px',
+                            lineHeight: 0,
+                            border: '1px solid var(--black3)',
+                            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5)',
+                            '& img': {
+                                width: '100%',
+                                transition: 'transform 0.5s ease-out, opacity 0.5s ease-out',
+                                opacity: 0.85,
+                            },
+                            '&:hover img': { transform: 'scale(1.06)', opacity: 1 },
+                            '@media (prefers-reduced-motion: reduce)': {
+                                '& img': { transition: 'none' },
+                                '&:hover img': { transform: 'none' },
+                            },
+                        }}>
+                            <img src={props.data.image} alt={`${props.data.title} screenshot`} />
+                        </Box>
+                    </a>
                 </Box>
 
                 : null
             }
 
-        </Box >
+        </Box>
+        </Reveal>
     );
 }

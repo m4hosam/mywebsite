@@ -19,6 +19,18 @@ html {
     scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .icon,
+    .icon:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
 body {
     background-color: black;
     background-image: url('./Images/Background.png');

@@ -29,10 +29,11 @@ export default function TextShpere() {
                 "Scrum",
             ];
 
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             const options = {
                 radius: redius,
-                maxSpeed: "fast",
-                initSpeed: "fast",
+                maxSpeed: reduceMotion ? "slow" : "normal",
+                initSpeed: reduceMotion ? "slow" : "normal",
                 direction: 135,
                 keep: true,
             };

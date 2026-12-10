@@ -4,33 +4,37 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import TagSphere from "./TagSphere"
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import Typewriter from 'typewriter-effect';
 
-function Header(props) {
+const roles = [
+    'Full Stack Software Engineer',
+    'Angular & .NET Developer',
+    'Founder of Asnafak',
+]
+
+function Role() {
+    const reduceMotion = useReducedMotion();
+    const style = { marginBottom: '1rem', fontSize: { xs: "18px", lg: '21px' }, minHeight: '1.6em' };
+
+    if (reduceMotion) {
+        return <Typography sx={style} variant="h5" color="var(--green1)">{roles[0]}</Typography>;
+    }
     return (
-        <Typography component="div" sx={{
-            fontSize: { xs: '35px', sm: '40px', md: '40px', lg: '40px' },
-            background: "-webkit-linear-gradient(45deg, #11999e 30%, #cbf3f0 90%)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent"
-        }}>
+        <Typography component="div" sx={style} variant="h5" color="var(--green1)">
             <Typewriter
-                onInit={(typewriter) => {
-                    typewriter.typeString(props.text)
-                        .pauseFor(2500)
-                        .start()
-                }}
                 options={{
+                    strings: roles,
                     autoStart: true,
-                    loop: false,
+                    loop: true,
+                    delay: 45,
+                    deleteSpeed: 25,
+                    pauseFor: 2500,
                 }}
             />
         </Typography>
-
-    )
+    );
 }
-
 
 
 export default function Bio() {
@@ -53,26 +57,30 @@ export default function Bio() {
 
         }}>
             <motion.div
-                initial={{ rotate: 320, scale: 0 }}
-                animate={{ rotate: 360, scale: 1 }}
-                whileHover={{
-                    scale: 1.1,
-                    transition: { duration: .5 },
-                }}
-
-                transition={{
-                    type: "spring",
-                    stiffness: 260,
-                    damping: 20
-                }}
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
             >
 
                 <TagSphere />
             </motion.div>
-            <Box sx={{ width: { xs: '90%', md: '40%' }, mt: { xs: 7, md: 0 } }} >
+            <Box
+                component={motion.div}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
+                sx={{ width: { xs: '90%', md: '40%' }, mt: { xs: 7, md: 0 } }}
+            >
                 <Typography variant="h5" color="var(--green3)">Hi, I'm</Typography>
-                <Header text="Mohamed Hosam" />
-                <Typography sx={{ marginBottom: '1rem', fontSize: { xs: "18px", lg: '21px' } }} variant="h5" color="var(--green1)">Full Stack Software Engineer</Typography>
+                <Typography component="h1" sx={{
+                    fontSize: { xs: '35px', sm: '40px' },
+                    background: "-webkit-linear-gradient(45deg, #11999e 30%, #cbf3f0 90%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent"
+                }}>
+                    Mohamed Hosam
+                </Typography>
+                <Role />
                 <Typography variant="h8" color="var(--white3)">{bio}</Typography>
                 <Stack direction="row" spacing={2} sx={{ mt: 3 }}>
                     <Button href="#experience" variant="contained" sx={{

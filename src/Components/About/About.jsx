@@ -53,22 +53,12 @@ export default function About() {
 
 
             <motion.div
-                style={{ height: '320px', borderRadius: '7px' }}
-                initial={{ opacity: '0', rotate: 320, scale: 0 }}
-                animate={{ opacity: '0.7', rotate: 360, scale: 1 }}
+                style={{ borderRadius: '7px', lineHeight: 0 }}
                 whileHover={{
-                    scale: 1.05,
-                    opacity: '1',
-                    x: -10,
-                    boxShadow: "10px 10px 10px rgba(105, 105,105, 0.3)",
-                    transition: { duration: .5 },
+                    y: -6,
+                    boxShadow: "0 14px 30px rgba(17, 153, 158, 0.25)",
                 }}
-
-                transition={{
-                    type: "spring",
-                    stiffness: 260,
-                    damping: 20
-                }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
             >
 
                 <img src={personalImg} alt='Mohamed Hosam' style={{ width: '20rem', borderRadius: '7px' }} />

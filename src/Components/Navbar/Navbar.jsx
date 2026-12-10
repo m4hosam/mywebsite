@@ -17,7 +17,33 @@ import { motion } from "framer-motion"
 // import photo from '../Images/logo.jpg'
 
 const drawerWidth = 260;
-const navItems = ['About', 'Experience', 'Projects', 'Contact'];
+const navItems = ['About', 'Experience', 'Skills', 'Projects', 'Contact'];
+
+// Tracks which section is under the navbar and whether the page has scrolled.
+function useScrollState() {
+    const [active, setActive] = React.useState('');
+    const [scrolled, setScrolled] = React.useState(false);
+
+    React.useEffect(() => {
+        const ids = navItems.map((item) => item.toLowerCase());
+        const onScroll = () => {
+            const offset = 120;
+            let current = '';
+            for (const id of ids) {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top - offset <= 0) current = id;
+            }
+            const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 4;
+            setActive(atBottom ? 'contact' : current);
+            setScrolled(window.scrollY > 10);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
+
+    return { active, scrolled };
+}
 
 const variants = {
     open: { rotate: 0, y: 0 },
@@ -27,6 +53,7 @@ const variants = {
 function DrawerAppBar(props) {
     const { window } = props;
     const [mobileOpen, setMobileOpen] = React.useState(false);
+    const { active, scrolled } = useScrollState();
 
     const handleDrawerToggle = () => {
         setMobileOpen(!mobileOpen);
@@ -48,12 +75,14 @@ function DrawerAppBar(props) {
                                 px: 8,
                                 textTransform: 'none',
                                 fontSize: '16px',
-                                color: "var(--white1)", backgroundColor: "var(--black3)",
+                                color: active === item.toLowerCase() ? "var(--green2)" : "var(--white1)",
+                                backgroundColor: "var(--black3)",
                                 ':hover': {
                                     bgcolor: "var(--black4)",
                                 }
                             }}
                                 href={'#' + item.toLowerCase()}
+                                aria-current={active === item.toLowerCase() ? 'location' : undefined}
                             >
                                 {item}
                             </Button>
@@ -83,7 +112,12 @@ function DrawerAppBar(props) {
 
     return (
         <Box sx={{ display: 'flex' }}>
-            <AppBar component="nav" sx={{ backgroundColor: "var(--black1)" }}>
+            <AppBar component="nav" elevation={scrolled ? 4 : 0} sx={{
+                backgroundColor: scrolled ? "rgba(0, 0, 0, 0.72)" : "var(--black1)",
+                backdropFilter: scrolled ? "blur(10px)" : "none",
+                borderBottom: scrolled ? "1px solid var(--black3)" : "1px solid transparent",
+                transition: "background-color 0.3s ease, border-color 0.3s ease",
+            }}>
                 <Toolbar sx={{ justifyContent: 'space-between', mx: { xs: 0, sm: 3 } }}>
                     <a href='/'>
                         <img style={{ width: 70 }} src={logo} alt="Mohamed Hosam" />
@@ -92,16 +126,32 @@ function DrawerAppBar(props) {
                     <Box sx={{ display: { xs: 'none', md: 'block' }, mr: 5 }}>
                         {navItems.map((item) => (
                             <Button key={item} sx={{
-                                px: 3,
+                                px: 2,
                                 textTransform: 'none',
-                                marginRight: '1rem',
+                                marginRight: '0.75rem',
                                 fontSize: '15px',
-                                color: "var(--white1)", backgroundColor: "var(--black1)",
+                                position: 'relative',
+                                color: active === item.toLowerCase() ? "var(--green2)" : "var(--white1)",
+                                backgroundColor: "transparent",
+                                transition: 'color 0.3s ease',
+                                '&::after': {
+                                    content: '""',
+                                    position: 'absolute',
+                                    left: '20%',
+                                    right: '20%',
+                                    bottom: 2,
+                                    height: '2px',
+                                    borderRadius: '2px',
+                                    backgroundColor: "var(--green2)",
+                                    transform: active === item.toLowerCase() ? 'scaleX(1)' : 'scaleX(0)',
+                                    transition: 'transform 0.3s ease',
+                                },
                                 ':hover': {
                                     bgcolor: "var(--black4)",
                                 }
                             }}
                                 href={'#' + item.toLowerCase()}
+                                aria-current={active === item.toLowerCase() ? 'location' : undefined}
                             >
                                 {item}
                             </Button>
